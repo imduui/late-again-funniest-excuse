@@ -29,6 +29,9 @@ def main() -> int:
     if "\n" in line or "\r" in line:
         print("error: entry line must be a single line", file=sys.stderr)
         return 1
+    if any(ord(c) < 32 or ord(c) == 127 for c in line):
+        print("error: entry line contains control characters", file=sys.stderr)
+        return 1
     if len(line) > MAX_CHARS:
         print(
             "error: entry line is %d characters (max %d)"
